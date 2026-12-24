@@ -1,0 +1,33 @@
+.console h2,.console h3{font:clamp(28px,4vw,46px)/1.15 Display;letter-spacing:-.045em;margin:0}
+.console h3{font-size:24px}
+.console .btnx,.console button{font-size:15px;padding:10px 15px}
+.console .btnx{background:white}
+.totals,.workspace{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:30px 0}
+.totals a,.box{border:var(--line);border-radius:19px;box-shadow:var(--shadow);background:white;padding:22px;min-width:0}
+.totals a{background:var(--yellow);font-weight:bold;transition:.18s;position:relative;overflow:hidden}
+.totals a:nth-child(2){background:var(--purple)}.totals a:nth-child(3){background:var(--blue)}.totals a:nth-child(4){background:var(--green)}
+.totals a:hover{transform:translateY(-4px)}
+.totals svg{position:absolute;right:16px;bottom:18px;width:46px;height:46px;transform:rotate(10deg);stroke-width:1.8}
+.totals strong{display:block;font:44px/1.2 Display;margin-top:8px}
+.sections,.sections a,.record,.finder,.badgeIcon{display:flex;align-items:center;gap:9px}
+.sections{overflow:auto;border-bottom:3px solid;gap:4px}
+.sections a{padding:13px 17px;border-radius:12px 12px 0 0;font-weight:bold}
+.sections a:hover{background:#0001}.sections [aria-current]{background:var(--black);color:white}
+.workspace{grid-template-columns:1.5fr 1fr;align-items:start;margin-top:24px}
+.wide{grid-template-columns:1fr}
+.console .finder{border:2px solid;border-radius:10px;padding:0 10px;width:185px;background:white;margin:0}
+.console .finder input{border:none;padding:8px 0;box-shadow:none;font-size:15px}
+.records{max-height:540px;overflow:auto;margin-top:16px}
+.record{gap:13px;padding:14px 5px;border-top:1px solid #ddd9ce;overflow-wrap:anywhere}
+.record strong{flex:1;min-width:0}.record sub{display:block;bottom:auto;font:14px/1.4 Space;color:#625e57}
+a.record:hover,.selected{background:#fff6ce}
+.badgeIcon{justify-content:center;background:#eee6ff;border-radius:11px;flex:none;width:39px;height:39px}
+.record:nth-child(3n+2) .badgeIcon{background:#dcf2ff}.record:nth-child(3n) .badgeIcon{background:#ebffcf}
+.record small{background:#eee;padding:4px 9px;border-radius:7px}
+#editor{scroll-margin-top:110px}
+#editor .pair{border-bottom:2px solid;padding-bottom:17px;margin-bottom:17px}
+#editor label{font-weight:bold;margin-bottom:5px}
+#editor input[type=checkbox]{accent-color:black;width:20px;height:20px}
+#editor button:first-child{flex:1}
+.console progress{display:block;width:100%;accent-color:#7948cf}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr;gap:14px}.totals a{padding:14px}.totals svg{width:28px;height:28px;right:10px}.totals strong{font-size:32px}.records{max-height:350px}.box{padding:16px}.console .finder{width:100%}.record{flex-wrap:wrap;gap:8px}.record button{padding:6px}.wide .badgeIcon{display:none}.sections{flex-wrap:wrap;border:0}.sections a{border-radius:10px;padding:8px;font-size:14px}}

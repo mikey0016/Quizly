@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<article class="purple"><div class="pair">{% if photo %}<img class="avatar" src="{{ photo.url }}" alt="">{% else %}<b class="stamp"><i data-lucide="user"></i></b>{% endif %}<h3>{% if dashboard %}Welcome, {% endif %}{{ user }}</h3><a class="btnx" href="{% if dashboard %}/profile/">Edit profile{% else %}/dashboard/">Dashboard{% endif %}</a></div><p>{{ user.userprofile.bio }}</p>
+Level {{ level }} · {{ xp }} XP · {{ streak }} day streak · {{ history|length }} quizzes · {{ avg|floatformat:1 }}% average<progress value="{{ progress }}" max="100"></progress>{{ progress }} / 100 XP to next level</article>
+{% if not dashboard %}<article class="mt-4"><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Save profile</button></form></article>{% endif %}
+<h3 class="mt-5">Achievements</h3>{% for award in user.userachievement_set.all %}<label class="tag green"><i data-lucide="award"></i>{{ award.badge }}</label> {% empty %}Finish a quiz to unlock your first badge.{% endfor %}
+<h3 class="mt-5">{% if dashboard %}Recent quizzes{% else %}Quiz history{% endif %}</h3><article>{% for a in history %}{% if not dashboard or forloop.counter <= 5 %}<a class="pair" href="/play/{{ a.pk }}/">{{ a.quiz }} · {{ a.finished|date:"d.m H:i" }} <span>{{ a.percent|floatformat:0 }}% ↗</span></a>{% endif %}{% empty %}No scores yet.{% endfor %}</article>
+{% if dashboard %}<h3 class="mt-5">Recommended for you</h3>{% include "cards.html" with quizzes=recommended %}{% endif %}
+{% endblock %}

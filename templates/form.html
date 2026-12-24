@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<article class="focus"><h2>{{ title }}</h2>{% if form %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>Continue</button></form>{% elif validlink == False %}Havola yaroqsiz.{% endif %}<hr><a href="/reset/">Reset password</a> · <a href="/login/">Login</a> · <a href="/signup/">Sign Up</a></article>
+{% endblock %}
+

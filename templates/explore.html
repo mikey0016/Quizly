@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block content %}
+<h2>Explore Quizzes</h2>
+<form class="filters" method="get"><input type="search" aria-label="Search quizzes" name="q" placeholder="Search quizzes…" value="{{ query }}"><select name="cat" aria-label="Category" onchange="this.form.requestSubmit(this.form.querySelector('button'))"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.pk }}" {% if cat == c.pk|stringformat:'s' %}selected{% endif %}>{{ c.label }}</option>{% endfor %}</select><button name="level" value="{{ level }}"><i data-lucide="search"></i> Search</button>
+<div class="rowx" style="flex-wrap:wrap">
+{% if user.is_authenticated %}
+<select name="status" aria-label="My progress" style="width:auto" onchange="this.form.requestSubmit(this.form.querySelector('button'))">
+<option value="">All progress</option>
+<option value="active" {% if status == 'active' %}selected{% endif %}>In progress</option>
+<option value="done" {% if status == 'done' %}selected{% endif %}>Completed</option>
+<option value="new" {% if status == 'new' %}selected{% endif %}>Not started</option>
+</select>
+{% endif %}<button class="{% if level %}white{% endif %}" name="level" value="">All</button>{% for l in levels %}<button name="level" value="{{ l }}" class="{% if level != l %}white{% endif %}">{{ l }}</button>{% endfor %}</div></form>
+<div class="pair" style="margin-bottom:18px"><strong>{{ count }} quiz{{ count|pluralize:"zes" }}</strong>
+{% if query or cat or level or status %}<a href="/explore/">Reset filters</a>{% endif %}</div>
+{% include "cards.html" %}
+{% endblock %}

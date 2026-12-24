@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<article class="focus game"><div class="pair">{{ a.quiz }} <b class="tag green">Level {{ level }}</b></div><h2>{% if a.percent >= 90 %}GENIUS MODE!{% elif a.percent >= 70 %}GREAT JOB!{% elif a.percent >= 50 %}KEEP GOING!{% else %}DON'T GIVE UP!{% endif %}</h2>
+{% for badge in badges %}<div class="tag purple unlock"><i data-lucide="award"></i>Unlocked · {{ badge }}</div>{% endfor %}
+<div class="deck result"><article>Final Score<strong>{{ score }} / {{ review|length }}</strong></article><article>Correct Answers<strong>{{ score }}</strong></article><article>Wrong Answers<strong>{{ wrong }}</strong></article><article>Accuracy<strong id="score">{{ a.percent|floatformat:0 }}%</strong></article><article>Time Taken<strong>{{ time }}s</strong></article><article>XP Earned<strong>+{{ a.xp }}</strong></article></div>
+<div class="rowx">{% if a.quiz.published %}<form method="post" action="/start/{{ a.quiz_id }}/">{% csrf_token %}<button>Try Again</button></form>{% endif %}<a class="btnx white" href="/">Back to Home</a></div>
+<details><summary>Review Answers</summary>{% for question,key,choice,ok in review %}<hr><b>{{ question }}</b><p>{% if ok %}Correct{% else %}Incorrect{% endif %} · {{ choice }}</p>Answer · {{ key }}{% endfor %}</details></article>
+<script>const el=document.querySelector('#score'),goal=parseInt(el.textContent),start=performance.now();function count(t){let x=Math.min(1,(t-start)/650);el.textContent=Math.round(goal*x)+'%';if(x<1)requestAnimationFrame(count)}requestAnimationFrame(count)</script>
+{% endblock %}

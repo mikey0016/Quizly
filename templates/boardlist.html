@@ -1,0 +1,1 @@
+{% for row in top %}<div class="pair"><span><em>{{ forloop.counter }}</em> {{ row.user__username }}</span><small>{{ row.plays }} test · {{ row.points }} XP</small></div>{% empty %}Birinchi natijani siz qayd eting!{% endfor %}

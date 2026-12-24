@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<h2>Leaderboard</h2><div class="rowx">{% for p in periods %}<a class="btnx {% if p != period %}white{% endif %}" href="?period={{ p }}&order={{ order }}">{{ p }}</a>{% endfor %}<a href="?period={{ period }}&order={% if order == 'plays' %}xp{% else %}plays{% endif %}">Sort by {% if order == 'plays' %}XP{% else %}quizzes{% endif %} ↕</a></div>
+<p class="mt-4">Your rank · {{ rank|default:"Unranked" }}</p>
+<div class="deck">{% for r in top %}<article class="{% if r.rank > 3 %}wide pair white{% endif %}"><b class="stamp">#{{ r.rank }}</b> {% if r.photo %}<img class="avatar" src="{{ r.photo.url }}" alt="">{% else %}<i data-lucide="circle-user"></i>{% endif %} {{ r.user__username }} <strong>{{ r.points }} XP</strong>Level {{ r.level }} · {{ r.plays }} quizzes</article>{% empty %}<article>Be the first to finish a quiz! <a href="/explore/">Explore ↗</a></article>{% endfor %}</div>
+{% endblock %}

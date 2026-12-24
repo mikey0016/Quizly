@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="/static/css/panel.css">
+<section class="console">
+<div class="pair"><h2>Admin dashboard</h2><a class="btnx" href="/admin/password_change/"><i data-lucide="key-round"></i>Change password</a></div>
+<div class="totals">
+<a href="?type=quiz"><i data-lucide="layers"></i>Quizzes<strong>{{ chart.0 }}</strong></a>
+<a href="?type=question"><i data-lucide="circle-help"></i>Questions<strong>{{ chart.1 }}</strong></a>
+<a href="?type=users"><i data-lucide="users"></i>Users<strong>{{ chart.2 }}</strong></a>
+<a href="?type=results"><i data-lucide="trophy"></i>Completed<strong>{{ chart.3 }}</strong></a>
+</div>
+<div class="sections">{% for id,label,icon in tabs %}<a href="?type={{ id }}" {% if kind == id %}aria-current="page"{% endif %}><i data-lucide="{{ icon }}"></i>{{ label }}</a>{% endfor %}</div>
+<div class="workspace {% if kind == 'users' %}wide{% endif %}">
+<section class="box">
+<div class="pair">{% for id,label,icon in tabs %}{% if id == kind %}<h3>{{ label }}</h3>{% endif %}{% endfor %}
+<label class="finder"><i data-lucide="search"></i><input type="search" id="filterRows" aria-label="Search" placeholder="Search…"></label></div>
+<div class="records">
+{% if kind == 'users' %}
+{% for u in users %}<form method="post" class="record">{% csrf_token %}<span class="badgeIcon">{{ u.username|first|upper }}</span><strong>{{ u.username }}</strong><small>{% if u.is_superuser %}Admin{% elif u.is_active %}Active{% else %}Inactive{% endif %}</small>{% if not u.is_superuser %}<button name="toggle" value="{{ u.pk }}" onclick="return confirm('Change account status?')">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button>{% endif %}</form>{% endfor %}
+{% elif kind == 'results' %}
+{% for a in results %}<div class="record"><span class="badgeIcon"><i data-lucide="award"></i></span><strong>{{ a.user }}<sub>{{ a.quiz }}</sub></strong><b>{{ a.percent|floatformat:0 }}%</b><small>{{ a.xp }} XP</small></div>{% endfor %}
+{% else %}
+{% for row in items %}<a class="record {% if obj == row %}selected{% endif %}" href="?type={{ kind }}&edit={{ row.pk }}#editor">
+<span class="badgeIcon"><i data-lucide="{% if kind == 'category' %}folder{% elif kind == 'quiz' %}layers{% else %}circle-help{% endif %}"></i></span>
+<strong>{{ row }}{% if kind == 'quiz' %}<sub>{{ row.category }} · {{ row.seconds }} s</sub>{% elif kind == 'question' %}<sub>{{ row.quiz }}</sub>{% endif %}</strong>
+{% if kind == 'quiz' %}<small>{% if row.published %}Published{% else %}Hidden{% endif %}</small>{% endif %}<i data-lucide="pencil"></i></a>{% endfor %}
+{% endif %}
+<p id="empty" hidden>No records found.</p></div></section>
+{% if kind == 'results' %}<section class="box"><h3>Most missed</h3>{% for q,num in errors %}<p class="mt-4">{{ q }} · {{ num }}<progress value="{{ num }}" max="{{ peak }}"></progress></p>{% empty %}<p>No missed questions yet.</p>{% endfor %}</section>
+{% elif kind != 'users' %}
+<section class="box" id="editor"><div class="pair"><h3>{% if obj %}Edit{% else %}New{% endif %} {{ kind }}</h3>{% if obj %}<a href="?type={{ kind }}">Cancel</a>{% else %}<i data-lucide="plus-circle"></i>{% endif %}</div>
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="rowx"><button><i data-lucide="check"></i>{% if obj %}Save changes{% else %}Create {{ kind }}{% endif %}</button>
+{% if obj %}{% if kind != 'category' or not obj.quiz_set.exists %}<button class="coral" name="delete" formnovalidate onclick="return confirm('Confirm this action?')">{% if kind == 'quiz' and obj.quizattempt_set.exists %}Archive{% else %}Delete{% endif %}</button>{% endif %}{% endif %}</div></form></section>{% endif %}
+</div></section>
+<script>
+const filter=document.querySelector('#filterRows'), rows=[...document.querySelectorAll('.record')];
+function searchRows(){let count=0;for(const row of rows){row.hidden=!row.textContent.toLowerCase().includes(filter.value.trim().toLowerCase());if(!row.hidden)count++}document.querySelector('#empty').hidden=count>0}
+filter.oninput=searchRows;searchRows()
+</script>
+{% endblock %}

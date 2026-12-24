@@ -1,0 +1,6 @@
+<div class="deck">{% for q in quizzes %}<article class="tile"><div class="pair"><b class="stamp"><i data-lucide="{{ q.category.icon }}"></i></b>{{ q.category.label }}<small>{{ q.level }}</small></div><h3>{{ q }}</h3><p>{{ q.size }} questions · {{ q.duration }}s · Up to {{ q.reward }} XP</p>
+{% if q.personal_best != None %}<p><i data-lucide="trophy"></i> Personal best · {{ q.personal_best|floatformat:0 }}%</p>{% endif %}
+{% if q.active_id %}
+<a class="btnx" style="margin-top:auto;justify-content:center" href="{% url 'play' q.active_id %}">Resume Quiz <i data-lucide="play"></i></a>
+{% else %}
+<form action="/start/{{ q.pk }}/" method="post">{% csrf_token %}<button>{% if q.personal_best != None %}Play Again{% else %}Start Quiz{% endif %} <i data-lucide="arrow-right"></i></button></form>{% endif %}</article>{% empty %}<p>No quizzes found. <a href="/explore/">Clear filters</a></p>{% endfor %}</div>

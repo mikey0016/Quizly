@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<article class="focus game"><div class="pair">QUESTION {{ i|add:1|stringformat:"02d" }} / {{ n|stringformat:"02d" }} <b class="tag coral"><i data-lucide="timer"></i><span id="clock">{{ left }}</span>s</b></div><progress value="{{ i|add:1 }}" max="{{ n }}"></progress><h2>{{ text }}</h2>
+<form method="post" id="run">{% csrf_token %}<input type="hidden" name="position" value="{{ i }}"><div class="answers">
+{% for option in options %}<label class="option"><input type="radio" required name="choice" value="{{ forloop.counter0 }}"><b class="stamp">{% cycle 'A' 'B' 'C' 'D' %}</b>{{ option }}</label>{% endfor %}</div>
+<button>{% if i|add:1 == n %}Finish Quiz{% else %}Next Question{% endif %}<i data-lucide="arrow-right"></i></button></form></article>
+<script>const end=Date.now()+{{ left }}*1000;const timer=setInterval(()=>{const t=Math.ceil((end-Date.now())/1000);document.querySelector('#clock').textContent=t;if(t<=0){clearInterval(timer);document.querySelector('#run').submit()}},100);window.onpageshow=e=>{if(e.persisted)location.reload()}</script>
+{% endblock %}

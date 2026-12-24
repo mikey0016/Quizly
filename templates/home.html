@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class="hero"><div><div class="tag green"><i data-lucide="zap"></i> DAILY CHALLENGE &nbsp; +15 XP</div>
+<h1>TEST YOUR<br>BRAIN<span>.</span><br><mark>LEVEL UP</mark><br>YOUR GAME!</h1>
+<p>Learn something new, challenge yourself and become the smartest version of you.</p>
+<div class="rowx">{% if challenge %}<form method="post" action="/start/{{ challenge.pk }}/">{% csrf_token %}<button><i data-lucide="play" fill="currentColor"></i> Start Quiz</button></form>{% endif %}<a class="btnx white" href="/explore/">Explore Quizzes <i data-lucide="arrow-up-right"></i></a></div></div>
+<img src="/static/images/quiz.svg" alt="Illustrated quiz cards, stars and a giant question mark"></div>
+<div class="stats"><article><b class="stamp"><i data-lucide="layers"></i></b><div><strong>{{ count }}</strong>Total Quizzes</div></article><article><b class="stamp"><i data-lucide="users"></i></b><div><strong>{{ users }}</strong>Active Players</div></article><article><b class="stamp"><i data-lucide="check-circle"></i></b><div><strong>{{ total }}</strong>Questions Answered</div></article><article><b class="stamp"><i data-lucide="target"></i></b><div><strong>{{ avg|floatformat:0 }}%</strong>Average Score</div></article></div>
+<div class="pair heading"><h2>Popular quizzes</h2><a href="/explore/">View all ↗</a></div>{% include "cards.html" with quizzes=quizzes|slice:":3" %}
+{% if user.is_authenticated %}<article class="mt-5 green">Daily goal · {{ tasks }}/3 quizzes finished {% if completed %} · Daily challenge complete{% endif %}<progress value="{{ tasks }}" max="3"></progress></article>{% endif %}
+{% endblock %}
+
